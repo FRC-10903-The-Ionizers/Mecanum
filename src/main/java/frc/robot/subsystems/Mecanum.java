@@ -1,36 +1,13 @@
 package frc.robot.subsystems;
 
-import java.io.File;
-import java.util.function.Supplier;
-
-import com.revrobotics.spark.SparkMax;
-import com.studica.frc.AHRS;
-import com.studica.frc.AHRS.NavXComType;
-import choreo.trajectory.SwerveSample;
-import edu.wpi.first.math.Matrix;
-import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.wpilibj.drive.MecanumDrive;
-import edu.wpi.first.wpilibj.motorcontrol.MotorController;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N3;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.Filesystem;
-import edu.wpi.first.wpilibj.smartdashboard.Field2d;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import frc.robot.Constants;
-import swervelib.SwerveDrive;
-import swervelib.parser.SwerveParser;
-import swervelib.telemetry.SwerveDriveTelemetry;
-import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
+import com.revrobotics.spark.SparkMax;
+
 import edu.wpi.first.math.filter.SlewRateLimiter;
+import edu.wpi.first.wpilibj.drive.MecanumDrive;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants;
 
 
 public class Mecanum extends SubsystemBase {
@@ -83,6 +60,7 @@ public class Mecanum extends SubsystemBase {
   private double applyExponentialCurve(double input) {
     // Square the input while preserving the sign for smoother, more precise control
     return Math.copySign(input * input, input);
+  }
 
     public void drive(double xSpeed, double ySpeed, double rotation){
         xSpeed = applyDeadzone(xSpeed);
