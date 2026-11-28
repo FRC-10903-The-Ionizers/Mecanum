@@ -35,6 +35,17 @@ public class Constants {
         
         public static final double kMinimumDistanceToStop = 0.1;
 
+        public static final int kFrontLeftDriveMotorID = 1;
+        public static final int kFrontRightDriveMotorID = 2;
+        public static final int kRearLeftDriveMotorID = 3;
+        public static final int kRearRightDriveMotorID = 4;
+
+        public static final double kDRIVE_SLEW_RATE_X = 2.5;
+        public static final double kDRIVE_SLEW_RATE_Y = 2.5;
+        public static final double kDRIVE_SLEW_RATE_ROTATION = 2.0;
+
+        public static final double kDRIVE_MAX_SPEED = 3.0;
+
         public static final double kXP = 1.0;
         public static final double kXI = 0.0;
         public static final double kXD = 0.1;
