@@ -1,16 +1,10 @@
 package frc.robot;
 
-import choreo.auto.AutoFactory;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
-import frc.robot.commands.DrivingCommands.TeleopDriveCommand;
-import frc.robot.subsystems.Swerve;
+import frc.robot.commands.DrivingCommands.DriveCommand;
+import frc.robot.subsystems.Mecanum;
 import frc.robot.util.Controller;
 
 public class Robot extends TimedRobot {
@@ -29,23 +23,6 @@ public class Robot extends TimedRobot {
          */
         System.out.println("Robot initializing");
         robotContainer = new RobotContainer();
-        Swerve swerve = robotContainer.getSwerve();
-
-        AutoFactory autoFactory = new AutoFactory(
-            swerve::getPose, // A function that returns the current robot pose
-            swerve::resetOdometry, // A function that resets the current robot pose to the provided Pose2d
-            swerve::followTrajectory, // The drive subsystem trajectory follower 
-            true, // If alliance flipping should be enabled 
-            swerve // The drive subsystem
-        );
-
-        autoFactory.bind("Yo", Commands.print("At Yo"));
-
-        Constants.AutoConstants.kAutoFactory = autoFactory;
-
-
-        // Optionally disable the joystick connection warning
-        //DriverStation.silenceJoystickConnectionWarning(true);
     }
 
     @Override
@@ -87,11 +64,11 @@ public class Robot extends TimedRobot {
          * @since 2025-10
          * @return void
          */
-        Swerve swerve = robotContainer.getSwerve();
+        Mecanum mecanum = robotContainer.getMecanum();
         Controller controller = robotContainer.getController();
-        TeleopDriveCommand teleopDriveCommand = new TeleopDriveCommand(swerve, controller);
+        DriveCommand driveCommand = new DriveCommand(controller::getLeftX, controller::getLeftY, controller::getRightX, mecanum);
 
-        swerve.setDefaultCommand(teleopDriveCommand);
+        mecanum.setDefaultCommand(driveCommand);
     }
 
     @Override
@@ -111,19 +88,8 @@ public class Robot extends TimedRobot {
          * @since 2025-10
          * @return void
          */
-        Swerve swerve = robotContainer.getSwerve();
-        swerve.removeDefaultCommand();
+        Mecanum mecanum = robotContainer.getMecanum();
+        mecanum.removeDefaultCommand();
     }
 
-    private boolean isRedAlliance() {
-        /**
-         * Checks if the robot is on the red alliance.
-         * 
-         * @args None
-         * @author Max Clemetson & Jake Xie
-         * @since 2025-10
-         * @return boolean 
-         */
-        return DriverStation.getAlliance().orElse(Alliance.Blue).equals(Alliance.Red);
-    }
 }

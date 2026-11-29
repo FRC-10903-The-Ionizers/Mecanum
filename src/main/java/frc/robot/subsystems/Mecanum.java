@@ -5,7 +5,6 @@ import com.revrobotics.spark.SparkMax;
 
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj.drive.MecanumDrive;
-import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
@@ -17,8 +16,7 @@ public class Mecanum extends SubsystemBase {
      * @since 2025-10
      */
     private MecanumDrive MecanumDrive;
-    private boolean initialized = false;
-    private Field2d field = new Field2d();
+
 
     private final SlewRateLimiter xLimiter = new SlewRateLimiter(Constants.DriveConstants.kDRIVE_SLEW_RATE_X);
     private final SlewRateLimiter yLimiter = new SlewRateLimiter(Constants.DriveConstants.kDRIVE_SLEW_RATE_Y);
@@ -29,15 +27,7 @@ public class Mecanum extends SubsystemBase {
     private SparkMax rearLeft = new SparkMax(Constants.DriveConstants.kRearLeftDriveMotorID, MotorType.kBrushless);
     private  SparkMax rearRight = new SparkMax(Constants.DriveConstants.kRearRightDriveMotorID, MotorType.kBrushless);
 
-    public Mecanum(
-        SparkMax frontLeft,
-        SparkMax frontRight,
-        SparkMax rearLeft,
-        SparkMax rearRight) {
-        this.frontLeft = frontLeft;
-        this.frontRight = frontRight;
-        this.rearLeft = rearLeft;
-        this.rearRight = rearRight;
+    public Mecanum() {
 
             /**
          * Vibhav Ganesan
