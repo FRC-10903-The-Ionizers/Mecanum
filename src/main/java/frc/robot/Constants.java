@@ -29,7 +29,6 @@ public class Constants {
          */
         public static final double kControllerDriveMultiplier = 1.0;
         public static final double kControllerRotationMultiplier = 2.0;
-        public static final double kAutoDriveMultiplier = 4.5;
         public static final double kLOW_GEAR_MULTIPLIER = 1.0;
         public static final double kHIGH_GEAR_MULTIPLIER = 2.0;
         
