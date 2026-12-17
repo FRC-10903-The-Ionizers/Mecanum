@@ -5,6 +5,7 @@ import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.Matrix;
 import edu.wpi.first.math.VecBuilder;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.numbers.N1;
@@ -57,6 +58,10 @@ public class Constants {
         public static final double kHeadingP = 1.0;
         public static final double kHeadingI = 0.0;
         public static final double kHeadingD = 0.0;
+
+        public static final PIDController kXController = new PIDController(Constants.DriveConstants.kXP, Constants.DriveConstants.kXI, Constants.DriveConstants.kXD);
+        public static final PIDController kYController = new PIDController(Constants.DriveConstants.kYP, Constants.DriveConstants.kYI, Constants.DriveConstants.kYD);
+        public static final PIDController kHeadingController = new PIDController(Constants.DriveConstants.kHeadingP, Constants.DriveConstants.kHeadingI, Constants.DriveConstants.kHeadingD);
 
     }
     public static class Vision {

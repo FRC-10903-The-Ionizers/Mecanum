@@ -1,12 +1,19 @@
 package frc.robot.subsystems;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkMax;
 
 import edu.wpi.first.math.filter.SlewRateLimiter;
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.wpilibj.Encoder;
 import edu.wpi.first.wpilibj.drive.MecanumDrive;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import edu.wpi.first.math.kinematics.MecanumDriveKinematics;
+import edu.wpi.first.math.kinematics.MecanumDriveOdometry;
+import edu.wpi.first.math.kinematics.MecanumDriveWheelPositions;
 
 
 public class Mecanum extends SubsystemBase {
@@ -22,10 +29,24 @@ public class Mecanum extends SubsystemBase {
     private final SlewRateLimiter yLimiter = new SlewRateLimiter(Constants.DriveConstants.kDRIVE_SLEW_RATE_Y);
     private final SlewRateLimiter rotateLimiter = new SlewRateLimiter(Constants.DriveConstants.kDRIVE_SLEW_RATE_ROTATION);
 
+  Translation2d m_frontLeftLocation = new Translation2d(0.381, 0.381);
+  Translation2d m_frontRightLocation = new Translation2d(0.381, -0.381);
+  Translation2d m_backLeftLocation = new Translation2d(-0.381, 0.381);
+  Translation2d m_backRightLocation = new Translation2d(-0.381, -0.381);
+
     private SparkMax frontLeft = new SparkMax(Constants.DriveConstants.kFrontLeftDriveMotorID, MotorType.kBrushless);
     private SparkMax frontRight = new SparkMax(Constants.DriveConstants.kFrontRightDriveMotorID, MotorType.kBrushless);
     private SparkMax rearLeft = new SparkMax(Constants.DriveConstants.kRearLeftDriveMotorID, MotorType.kBrushless);
-    private  SparkMax rearRight = new SparkMax(Constants.DriveConstants.kRearRightDriveMotorID, MotorType.kBrushless);
+    private SparkMax rearRight = new SparkMax(Constants.DriveConstants.kRearRightDriveMotorID, MotorType.kBrushless);
+
+    private RelativeEncoder frontLeftEncoder = frontLeft.getEncoder();
+    private RelativeEncoder frontRightEncoder = frontRight.getEncoder();
+    private RelativeEncoder rearLeftEncoder = rearLeft.getEncoder();
+    private RelativeEncoder rearRightEncoder = rearRight.getEncoder();
+
+    private final Pose2d robotPose = new Pose2d();
+
+    private final MecanumDriveOdometry mecanumOdometry = new MecanumDriveOdometry();
 
     public Mecanum() {
 
@@ -79,6 +100,4 @@ public class Mecanum extends SubsystemBase {
         frontRight.stopMotor();
   }
 
-
-    
 }
