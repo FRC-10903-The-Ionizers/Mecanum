@@ -67,7 +67,7 @@ public class Mecanum extends SubsystemBase {
 
   private double applyExponentialCurve(double input) {
     // Square the input while preserving the sign for smoother, more precise control
-    return Math.copySign(input * input, input);
+    return Math.copySign((input * input-0.01)/0.99, input);
   }
 
   public void drive(double xSpeed, double ySpeed, double rotation) {
