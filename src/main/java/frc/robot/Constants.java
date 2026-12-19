@@ -39,9 +39,9 @@ public class Constants {
         public static final int kRearLeftDriveMotorID = 3;
         public static final int kRearRightDriveMotorID = 4;
 
-        public static final double kDRIVE_SLEW_RATE_X = 2.5;
-        public static final double kDRIVE_SLEW_RATE_Y = 2.5;
-        public static final double kDRIVE_SLEW_RATE_ROTATION = 2.0;
+        public static final double kDRIVE_SLEW_RATE_X = 1.25;
+        public static final double kDRIVE_SLEW_RATE_Y = 1.25;
+        public static final double kDRIVE_SLEW_RATE_ROTATION = 1.0;
 
         public static final double kDRIVE_MAX_SPEED = 3.0;
 
